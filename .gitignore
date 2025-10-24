@@ -1,0 +1,5 @@
+data/*
+*.jsonl
+*.db
+*.log
+__pycache__/
