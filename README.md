@@ -50,54 +50,9 @@ A high-performance, platform-independent async scraper for extracting public iss
 
 ## Project Architecture
 
-```mermaid
-+----------------------+
-|      main.py         |
-|  Entry Point / CLI   |
-+----------+-----------+
-           |
-           v
-+----------------------+
-|    JiraScraper       |
-|  Async Scraper Class |
-+----------+-----------+
-           |
-           |  Uses Semaphore + TokenBucket
-           v
-+----------------------+
-| aiohttp.ClientSession|
-|  (SSL with certifi)  |
-+----------+-----------+
-           |
-           |  Async HTTP Requests (Pages & Issues)
-           v
-+----------------------+
-|     Jira REST API    |
-|  (projects: HADOOP, |
-|   KAFKA, ZOOKEEPER) |
-+----------+-----------+
-           |
-           |  JSON Responses
-           v
-+----------------------+
-|  Issue Processor     |
-|  - Extract metadata  |
-|  - Strip HTML        |
-|  - Summarize desc    |
-|  - Classification    |
-|  - QnA derivation    |
-+----------+-----------+
-           |
-           |  Async Save
-           v
-+----------------------+
-|     DataStorage      |
-|  (SQLite + JSONL)    |
-|  - Dedup by key+hash |
-|  - Last_updated per  |
-|    project           |
-+----------------------+
-```
+<img width="731" height="331" alt="scraper" src="https://github.com/user-attachments/assets/1a3cf03a-0b59-4c2e-b5e1-01e5165a1ce5" />
+
+
 ---
 ## Legend / Design Notes
 
